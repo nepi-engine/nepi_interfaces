@@ -11,6 +11,10 @@ int32 INT_FIELD_UNSET=-999
 float32 FLOAT_FIELD_UNSET=-999.0
 
 # Pixel Data
+int32 x_center_pixel
+float32 x_center_deg
+int32 y_center_pixel
+float32 y_center_deg
 int32 xmin_pixel
 int32 xmax_pixel
 int32 ymin_pixel
