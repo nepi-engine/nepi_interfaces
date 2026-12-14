@@ -19,6 +19,7 @@ string hw_model
 string sw_desc
 bool in_container
 bool has_cuda
+bool has_hailo
 bool manages_ssh
 bool manages_share
 bool manages_time
@@ -116,7 +117,7 @@ bool nepi_service_running
 bool nepi_update_requested
 bool nepi_updating_config
 string nepi_update_msg
-string netlist_str
+string system_status_str
 
 bool internet_connected
 string date_time_str
