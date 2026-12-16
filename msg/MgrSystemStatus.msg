@@ -19,6 +19,7 @@ string hw_model
 string sw_desc
 bool in_container
 bool has_cuda
+bool has_hailo
 bool manages_ssh
 bool manages_share
 bool manages_time

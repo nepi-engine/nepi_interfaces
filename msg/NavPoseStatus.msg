@@ -25,7 +25,8 @@ string frame_depth
 #################
 # Node Controls, Data, and Dict Groups 
 #################
-
+# Navpose Data Published at 5 Hz
+nepi_interfaces/NavPose navpose_msg
 #################
 # Topics
 #################
