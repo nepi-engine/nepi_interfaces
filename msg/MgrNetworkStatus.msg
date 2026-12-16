@@ -6,8 +6,11 @@ bool manages_network
 # Wired Network Info
 ################
 # Array of CIDR-formatted ip addresses
+string[] available_wired_interfaces
+string selected_wired_interface
 string[] ip_addrs
 string primary_ip_addr
+string recovery_ip_addr
 string[] managed_ip_addrs
 bool dhcp_enabled
 
