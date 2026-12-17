@@ -101,8 +101,9 @@ string[] sys_managers_ordered_list
 string[] sys_managers_active_list
 string[] sys_managers_running_list
 
-string[] user_restriction_options
-string[] user_restrictions
+string[] restriction_options
+string[] deploy_restrictions
+string[] setup_restrictions
 string[] user_restricted
 
 string[] supported_device_types

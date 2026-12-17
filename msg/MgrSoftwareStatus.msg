@@ -126,8 +126,8 @@ string sys_admin_password_encrypted
 string[] sys_managers_options
 string[] sys_managers_enabled
 
-string[] user_restrictions_options
-string[] user_restrictions_enabled
+string[] deploy_restrictions_options
+string[] deploy_restrictions_enabled
 
 
 
