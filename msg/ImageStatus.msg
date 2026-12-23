@@ -28,18 +28,27 @@ string encoding
 # Published Image Pixel Info
 int32 width_px
 int32 height_px
-
-# Published Image Degrees Info ENU
-float32 width_start_deg
-float32 width_stop_deg
-float32 height_start_deg
-float32 height_stop_deg
-float32 width_deg
-float32 height_deg
-
+int32 x_center_px
+int32 y_center_px
 
 # Image perspective options ['pov','top']
 string perspective
+
+# Published Image Degrees Info ENU
+# Following provide the width limits in deg for the published data (if available)
+float32 width_start_deg
+float32 width_stop_deg
+float32 width_deg
+
+# Following provide the height limits in deg for the published data (if available)
+float32 height_start_deg
+float32 height_stop_deg
+float32 height_deg
+
+# Following provide the range limits in deg for the published data (if available)
+float32 range_start_deg
+float32 range_stop_deg
+float32 range_center_deg
 
 # Following provide the range limits in meters for the published data (if available)
 float32 min_range_m
@@ -47,6 +56,11 @@ float32 max_range_m
 float32 min_range_m_adj
 float32 max_range_m_adj
 
+# Following provide the range limits in inensity for the published data (if available)
+float32 min_intensity
+float32 max_intensity
+float32 min_intensity_adj
+float32 max_intensity_adj
 
 ##########
 # Custom Option Controls
@@ -126,7 +140,7 @@ bool render_3d_controls_enabled
 # The 3d render camera field of view applied in degrees (30-100)
 int32 camera_fov
 
-# The 3d render camera look-at target, eye position, and up vector
+# The 3d render camera look-at reticle, eye position, and up vector
 geometry_msgs/Vector3 camera_view
 geometry_msgs/Vector3 camera_position
 geometry_msgs/Vector3 camera_rotation
@@ -147,8 +161,6 @@ float32 live_adjust_x_degs
 float32 live_adjust_y_ratio
 float32 live_adjust_y_pixels
 float32 live_adjust_y_degs
-
-
 
 
 string[] filter_options
@@ -177,34 +189,21 @@ string[] base_overlay_text_list
 string[] add_overlay_text_list
 
 ##########
-### Overlay Crosshairs Controls
+### Image Target Controls and Data
 ##########
-string  controls_crosshairs_topic
-
-
-bool crosshairs_enabled
-bool click_crosshair_enabled
-float32 crosshairs_size_ratio
-float32 crosshairs_thickness_ratio
-float32 crosshairs_text_ratio
-float32 crosshairs_transparency_ratio
-int32 crosshairs_color_r
-int32 crosshairs_color_g
-int32 crosshairs_color_b
-int32 num_crosshairs
-bool overlay_crosshair_names
-bool overlay_crosshair_pixels
-bool overlay_crosshair_degrees
-bool overlay_crosshair_text
-nepi_interfaces/ImageCrosshair[] crosshairs
-
-##########
-### Overlay Targets Controls and Data
-##########
-string  controls_targets_topic
+string  image_targets_topic
 
 bool targets_enabled
-bool click_target_enabled
+bool click_targets_enabled
+bool drag_targets_enabled
+bool multi_targets_enabled
+
+string[] targets_frames
+string targets_frame
+
+string[] targets_display_types
+string targets_display_type
+
 float32 targets_size_ratio
 float32 targets_thickness_ratio
 float32 targets_text_ratio
@@ -212,13 +211,14 @@ float32 targets_transparency_ratio
 int32 targets_color_r
 int32 targets_color_g
 int32 targets_color_b
-int32 num_targets
-bool overlay_target_names
-bool overlay_target_pixels
-bool overlay_target_degrees
-bool overlay_target_text
-nepi_interfaces/ImageTarget[] targets
 
+bool show_targets_name
+bool show_targets_frame
+bool show_targets_pixel
+bool show_targets_source_nav
+bool show_targets_system_nav
+bool show_targets_global_nav
+bool show_targets_text
 
 ##########
 ### Streaming Controls
@@ -259,6 +259,7 @@ bool has_rotate_2d
 bool has_flip_horz
 bool has_flip_vert
 bool has_range
+bool has_intensity
 bool has_zoom
 bool has_pan
 bool has_window

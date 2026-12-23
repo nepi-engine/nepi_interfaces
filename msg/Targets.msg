@@ -6,7 +6,8 @@ nepi_interfaces/DataHeader data_header
 float64 timestamp
 
 # Source NavPose Msg
-nepi_interfaces/NavPose navpose_msg
+nepi_interfaces/NavPose source_navpose_msg
 
-Target[] targets
+int32 num_targets
+nepi_interfaces/Target[] targets
 

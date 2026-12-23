@@ -130,7 +130,6 @@ add_message_files(FILES
     AppIFStatus.msg
     ScriptIFStatus.msg
     ProcessIFStatus.msg
-    ImageCrosshair.msg
     ImagePixel.msg
     ImageDegrees.msg
     ImageSelection.msg
@@ -203,6 +202,7 @@ add_message_files(FILES
     Targets.msg
     TargetsStatus.msg
     Track.msg
+    Tracks.msg
     TrackStatus.msg
     TestPatternCfg.msg
     TimeSeries.msg

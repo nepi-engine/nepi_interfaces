@@ -1,44 +1,98 @@
 # This message provides data for a single target
 
+####################################
+# Constants to indicate unset fields
+int32 INT_FIELD_UNSET=-999
+float32 FLOAT_FIELD_UNSET=-999.0
+#####################################
+
 float64 timestamp
+
 string name
+
+string class_name
 int16 id
 string uid
 float32 confidence
 
-# Constants to indicate unset fields
-int32 INT_FIELD_UNSET=-999
-float32 FLOAT_FIELD_UNSET=-999.0
+# lock_frame Frame specifies the frame the target is locked too.
+# Non-Locked frame data is calculated from the lock_frame data
+# once the lock_frame data is calculated.
+# Lock Frame Options = ['source','system','global']
+string lock_frame
 
-# Pixel Data
-int32 x_center_pixel
-float32 x_center_deg
-int32 y_center_pixel
-float32 y_center_deg
-int32 xmin_pixel
-int32 xmax_pixel
-int32 ymin_pixel
-int32 ymax_pixel
-int32 width_pixels
-int32 height_pixels
-float32 area_pixels
+#####################
+# Target Data
+#####################
+
+###################
+# Target Relative Data Based On Source Data
 float32 area_ratio
-geometry_msgs/Vector3 vel_pixels
+float32 volume_ratio
 
-# Position Data ENU Reference Frame
-float32 range_m
-float32 azimuth_deg
-float32 elevation_deg
+#####################
+# Target Geometric Data
+float32 width_degs
+float32 height_degs
 
-# Geometric Data in ENU Reference Frame
-float32 width_meters
-float32 height_meters
-float32 depth_meters
-float32 area_meters
-float32 volume_meters
-geometry_msgs/Vector3 vel_xyz_mps
-geometry_msgs/Vector3 center_xyz_meters
+# If Available
+float32 width_m
+float32 height_m
+float32 depth_m
 
+
+###################
+## Target NavPose Data ENU Reference Frame
+# Updated from source_navpose_msg
+# Updates based on target's set lock_frame option
+#####################
+nepi_interfaces/NavPose target_navpose_msg
+
+
+
+#####################
+# Target Frame Data provided in
+# source, system, and global frames.
+#####################
+
+###################
+## Source NavPose Data ENU Reference Frame
+float32 source_yaw_deg
+float32 source_pitch_deg
+float32 source_range_m
+
+float32 source_yaw_deg_per_sec
+float32 source_pitch_deg_per_sec
+float32 source_range_m_per_sec
+
+###################
+## System NavPose Data ENU Reference Frame
+float32 system_yaw_deg
+float32 system_pitch_deg
+float32 system_range_m
+
+float32 system_yaw_deg_per_sec
+float32 system_pitch_deg_per_sec
+float32 system_range_m_per_sec
+
+###################
+## Global NavPose Data ENU Reference Frame
+float32 global_yaw_deg
+float32 global_pitch_deg
+float32 global_range_m
+
+float32 global_yaw_deg_per_sec
+float32 global_pitch_deg_per_sec
+float32 global_range_m_per_sec
+
+
+
+
+#####################
+# Target Signature Data
+#####################
+
+#####################
 # Color Distribution Percent 
 float32 color_black	
 float32 color_white	
@@ -49,6 +103,7 @@ float32 color_cyan
 float32 color_magenta	
 float32 color_green	
 
+#####################
 # Shape Distribution Data in Percent
 float32 shape_triangle
 float32 shape_rectangle
@@ -57,50 +112,43 @@ float32 shape_pentagon
 float32 shape_hexagon
 float32 shape_circle
 
+#####################
 # Contour Data
 int32[] contour_moments
 
+#####################
+# Intensity if available
+float32 intensity
 
 
 
-###################
-## NavPose Data
-# Calculated from source navpose and target data
-string navpose_frame
-string navpose_description
-string frame_nav
-string frame_altitude
-string frame_depth
+######################
+# Target Display Data
+#######################
+string display_type
+string display_name
+string display_text
 
-float32 geoid_height_meters
 
-float32 latitude
-float32 longitude
-float32 location_m_per_sec
+float32 display_size_ratio
+float32 display_thickness_ratio
+float32 display_text_ratio
+float32 display_transparency_ratio
 
-float32 heading_deg
-float32 heading_deg_per_sec
-float32 heading_m_per_sec
+# Overlay Color
+int32 display_r
+int32 display_g
+int32 display_b
 
-float32 roll_deg
-float32 pitch_deg
-float32 yaw_deg
+# Rotation Degrees
+float32 display_rotate_deg
 
-float32 roll_deg_per_sec
-float32 pitch_deg_per_sec
-float32 yaw_deg_per_sec
+bool show_name
+bool show_frame
+bool show_pixel
+bool show_source
+bool show_system
+bool show_global
+bool show_text
 
-float32 x_m
-float32 y_m
-float32 z_m
-
-float32 x_m_per_sec
-float32 y_m_per_sec
-float32 z_m_per_sec
-
-float32 altitude_m
-float32 altitude_m_per_sec
-
-float32 depth_m
-float32 depth_m_per_sec
 

@@ -1,45 +1,36 @@
-# Image Target Overlay Data
+# Add Image Target Degrees Msg
 
 string name
-string msg_str
+string lock_frame
 
-# Calculated pixel for current image size
-int32 x_pixel
-int32 y_pixel
+float32 yaw_deg
+float32 pitch_deg
+float32 range_m
 
-# Calculated degree offsets for current image settings from center
-float32 x_offset_deg
-float32 y_offset_deg
+######################
+# Target Display Data
+#######################
+string display_type
+string display_name
+string display_text
 
+float32 display_size_ratio
+float32 display_thickness_ratio
+float32 display_text_ratio
+float32 display_transparency_ratio
 
 # Overlay Color
-int32 r
-int32 g
-int32 b
+int32 display_r
+int32 display_g
+int32 display_b
 
-# Crosshair Rotation Degrees
-float32 rotate_deg
+# Rotation Degrees
+float32 display_rotate_deg
 
-
-################################
-# Displayed at Global Position
-bool is_global
-
-# Position Data ENU Reference Frame
-float32 azimuth_deg
-float32 elevation_deg
-
-###################
-## NavPose Data
-# Calculated from source navpose
-string navpose_frame
-string navpose_description
-string frame_nav
-
-float32 roll_deg
-float32 pitch_deg
-float32 yaw_deg
-
-float32 roll_deg_per_sec
-float32 pitch_deg_per_sec
-float32 yaw_deg_per_sec
+bool show_name
+bool show_frame
+bool show_pixel
+bool show_source
+bool show_system
+bool show_global
+bool show_text
